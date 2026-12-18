@@ -48,14 +48,14 @@ export const Form: FC = () => {
     const transaction = new anchor.web3.Transaction()
 
     if (toggle) {
-      const ix = await workspace.program.methods
+      await workspace.program.methods
         .addMovieReview(title, description, rating)
         .accounts({
           tokenAccount: tokenAddress,
         })
-        .instruction()
+        .rpc()
 
-      transaction.add(ix)
+      // transaction.add(ix)
     } else {
       const ix = await workspace.program.methods
         .updateMovieReview(title, description, rating)
